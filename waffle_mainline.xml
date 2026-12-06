@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="daddevil"
+          fetch="https://github.com/DaDDevil/" />
+
+  <!-- Replace AOSP device/linaro/dragonboard with OnePlus 12 (waffle) enabled tree -->
+  <remove-project name="device/linaro/dragonboard" />
+  <project path="device/linaro/dragonboard"
+           name="android_device_linaro_dragonboard"
+           remote="daddevil"
+           revision="aosp-bringup" />
+
+  <!-- Skip unused multi-GB prebuilt DragonBoard kernels from AOSP manifest -->
+  <remove-project name="device/linaro/dragonboard-kernel" />
+
+  <!-- OnePlus 12 (waffle / SM8650) mainline firmware blobs -->
+  <project path="vendor/oneplus/waffle"
+           name="android_vendor_oneplus_waffle-mainline"
+           remote="daddevil"
+           revision="aosp-bringup"
+           clone-depth="1" />
+
+  <!-- OnePlus 12 (waffle / SM8650) mainline Linux 7.4+ kernel source -->
+  <project path="kernel/oneplus/sm8650-mainline"
+           name="linux"
+           remote="daddevil"
+           revision="aosp-bringup"
+           clone-depth="1" />
+</manifest>
